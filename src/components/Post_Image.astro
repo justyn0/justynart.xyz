@@ -1,0 +1,20 @@
+	---
+	import type { HTMLAttributes } from 'astro/types';
+
+	type Props = HTMLAttributes<'img'>;
+
+	const { src, alt, class: className, ...props } = Astro.props;
+
+	const { pathname } = Astro.url;
+	const subpath = pathname.match(/[^\/]+/g);
+	const isActive = src === pathname || src === '/' + subpath?.[0];
+	---
+
+	<div style="margin-bottom: 17.6px;">
+		<a href={src}>
+			<img src={src} alt={alt} class:list={[className, { active: isActive }]} {...props}>
+		</a>
+		<div class="media-caption">
+			<slot />
+		</div>
+	</div>

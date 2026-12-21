@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'video'>;
+
+const { src, class: className, ...props } = Astro.props;
+
+const { pathname } = Astro.url;
+const subpath = pathname.match(/[^\/]+/g);
+const isActive = src === pathname || src === '/' + subpath?.[0];
+---
+
+<div style="margin-bottom: 17.6px;">
+	<video src={src} playsinline class:list={[className, { active: isActive }]} {...props}></video>
+	<div class="media-caption">
+		<slot />
+	</div>
+</div>
