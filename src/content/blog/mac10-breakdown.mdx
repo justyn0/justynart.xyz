@@ -1,0 +1,132 @@
+---
+title: "Pre-Fortress 2 Mac-10 Material Breakdown"
+description: 'One of the things I did for Pre-Fortress 2 is creating the material for one of our newest weapon, the Mac-10. This blog will share a bit of that process...'
+pubDate: '12 30 2026 12:00 pm'
+heroImage: '/media/blog/mac10-breakdown/mac10_render_updated.png'
+draft: true
+---
+import Post_Image from '../../components/Post_Image.astro';
+import Post_Video from '../../components/Post_Video.astro';
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_render_updated.png"></Post_Image>
+
+One of the things I did for Pre-Fortress 2 is creating the material for one of our newest weapon, the Mac-10. This blog will share a bit of that process and cover some of the techniques I used while working on it. I will be referencing specific settings in Photoshop and Substance Painter but all of the techniques and information from this blog post should be possible in your preferred art software.
+
+The Mac-10 was designed by [Hypnos1999](https://bsky.app/profile/hypnos1999.bsky.social) then later modelled by [Idkbrah](https://linktr.ee/Idkbrahhh). I mostly focused on authoring the textures and providing a few tweaks to the original mesh.
+
+Since I will be using Photoshop for texturing. In Blender I unwrapped the Mac-10's mesh in a way where it makes easier to paint on a flat image. After I'm done unwrapping the mesh, I set up the mesh for baking by seperating some individual parts from away from each other then bring the mesh over to Substance Painter to bake some mesh maps. The pixel dimensions for the mesh maps and the canvas that I will be working in is 2048 by 2048.
+
+<Post_Image src="/media/blog/mac10-breakdown/substance_painter_baking.png" alt=""></Post_Image>
+
+Since this is a weapon asset, you will see it up close in first person when playing Pre-Fortress 2. So I chose a texture resolution that would perserve all of the tiny details that I will eventually paint. I did reduce the resolution for a few texture maps when I'm importing them into the engine to save on video memory. In this image I have all of the Mac-10 textures are layed out with some information about what that texture is used for, the resolution, and which color channels they were stored in.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_texture_maps.png" alt=""></Post_Image>
+
+When baking out mesh maps for a model. I generally bake out two textures, a ambient occlusion and world space normal map. Those two textures can be used for baking basic lighting into the diffuse texture. Especially for the world space normal map, each color channel has lighting coming from one direction. In this case, in the green channel it has lighting coming from above the model. I used that channel to have this top down lighting on the model.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_mesh_maps.png" alt=""></Post_Image>
+
+Normally I would take the ambient occlusion map and multiply it with the green channel of the world space normal map then multiply those two images onto the color. For the Mac-10 I did it a bit differently by multiplying the ambient occlusion map onto the color, duplicating that ambient occlusion map and setting the blending mode to a Overlay with a low opacity. Then having the world space normal map on top of the layer stack and setting that layer to Overlay with a low opacity as well. You can see the layer stack and settings in this GIF.
+
+Doing the lighting this way can help shade and also brighten some of the colors if its facing up to the lighting direction in the same time. This way I can mostly focus on painting in the color while not worrying about the lighting too much. Though since some of the layers are set to Overlay and Multiply. It does modifies all of the colors. So that's something to keep in mind when doing the lighting this way and always disable the mesh maps layers when you're picking out the colors.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_color_block.gif" alt=""></Post_Image>
+
+Once I picked out the basic colors and set up the diffuse lighting. The real work begins and I start painting.
+
+I make most of my TF2 textures with a handful of basic brushes. I usually use the flat calligraphic brushes for painting most of the details and use a hard round brush when I'm painting specific details like edge wear.
+
+<Post_Image src="/media/blog/mac10-breakdown/brushes.png" alt="" style="max-width: 45rem"></Post_Image>
+
+When I'm making weapon textures I try not to use photo bashing of regular photos or existing textures from TF2 for detailing and keep everything hand painted. Photo bashing is a useful technique for some textures, however I keep my weapon textures strictly hand painted.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_final_diffuse_no_lighting.png" alt="">Final diffuse texture with no baked lighting</Post_Image>
+
+Pretty early on I was kind of envisioning on how was the weapon being used and handled in the context of the TF2 and also how could I display that character in the diffuse texture. If the Mac-10 is clean and looks like it just left from the factory then it look pretty boring and look out of place compared to all of the other existing weapons. If I add some rust, scratches, and wear it helps out a little bit but it's still kind of boring to look at. 
+
+I realize that the direction I could go down is really beating up the Mac-10 and showing it in the diffuse. Plus introducing more variation to the colors and value so it could have a lot of character to it.
+
+So while I'm painting and experimenting with the colors, I have that goal in the back of my mind. If I find a color that look really nice then I put it down as a swatch so I could reuse and modify that color while painting. Here's some of the swatches that I used while painting this texture.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_color_swatches.png" alt="">Color swatches for the Mac-10</Post_Image>
+
+While I'm painting I introduced some cool and warm colors to move away from the super gray look that the Mac-10 currently has. I avoid making the colors too saturated since these colors are meant to compliment each other and not stand out on their own. Then I work on wear and grime on the texture. So theres a lot of rust, scratches, wear, and damage and all of that adds some level of contrast to the texture and make it less uniform.
+
+I occasionally import the texture into the game while working on it. Just to run around in different environments and lighting conditions to see if I'm heading to the right direction. Sometimes if you're working on a diffuse texture with no lighting for too long you end up painting more detail than you should and it doesn't look too great when it's rendered in-game. I also sometimes push these textures into our internal developer repository for other devs and artists to look at it in-game and gather any feedback from that.
+
+In this short clip I slowly go through the layers until it reaches to the final diffuse texture and it really illustrates how much painting is involved for a texture like this. 
+
+<Post_Video src="/media/blog/mac10-breakdown/mac10_layers.mp4" alt="" controls></Post_Video>
+<Post_Image src="/media/blog/mac10-breakdown/mac10_color_and_value.png" alt=""></Post_Image>
+
+I would do all of the edge wear and edge highlights by hand and avoid using stuff like curvature maps or smart materials to create that detail. Those methods can be useful, however it can easily look too procedural or clean and it can drift away from the hand painted look. Especially since this is a weapon asset and it will be seen up close in first person. Hand painting the edge wear is the best option since you can fine tune that detail and it can look really great.
+
+The general process I go through for hand painting edge wear is first highlighting the edges with the hard round brush. I usually use a gray color when I'm highlighting the edges. After I finish highlighting the edges, I start erasing away parts of the edge, making it look more beat up, and introduce more contrast by painting brighter colors on sharper areas like corners. Here's a example of the edge wear that I painted on the magazine.
+
+<Post_Image src="/media/blog/mac10-breakdown/v_mac10_wear_example.png" alt="" style="max-width: 45rem">Two iterations of the edge wear on the Mac-10's magazine. Left is the initial edge wear and the right is the final edge wear.</Post_Image>
+
+Generally with edge highlights the process is the same but I keep the highlighted edge fairly soft and low opacity. Notably the silencer has this detail.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_edge_highlight_example.png" alt="" style="max-width: 45rem"></Post_Image>
+
+A technique I picked up while studying TF2 textures is the usage of monochromatic noise. Having a subtle noise layer overlayed on top of everything can help out the texture by giving the impression of more detail. This works really well for hand painted textures such as this and make it look less flat.
+
+In Photoshop, I created a fill layer that's 50% gray, rasterize it, then apply a noise filter.
+
+<Post_Image src="/media/blog/mac10-breakdown/photoshop_noise_settings.png" alt="" style="max-width: 25rem">Noise filter settings in Photoshop. 8% amount, distribution to gaussian, and enable monochromatic</Post_Image>
+
+I set the layer blending mode to Overlay then to a low opacity. Normally I would use 8% opacity to keep it subtle but for this texture I set the opacity to 20% to make the noise a bit more apparent.
+
+<Post_Image src="/media/blog/mac10-breakdown/noise_before_and_after.png" alt="">Noise before and after</Post_Image>
+
+Now we go into the territory of normal maps. The Mac-10 does use a normal map, however it's specifically baking down a few geometric details. Any detail that was hand painted or has a noisy type of detail gets ignored entirely and doesn't get included into the normal map. When we import these textures into the engine they will have DXT compression applied to it. So that kind of noisy detail would look pretty bad. To bring up a example on what kind of geometric detail I baked down. Here's how I created the knurling on the Mac-10's silencer. 
+
+For a large chunk of time I struggled getting the knurling to look right and I tried multiple methods to create that detail. I ended up scrapping whatever I had since it didn't look that great and I ended up going into Substance Painter to create that knurling detail. It's just a simple brick generator masked onto the silencer. Once that's done I export the height and normal map out.
+
+<Post_Image src="/media/blog/mac10-breakdown/substance_painter_brick_gen_settings.png" alt=""></Post_Image>
+
+I originally wanted to use the ambient occlusion map that I generated in Substance Painter and multiply that onto the color. Instead I ended up multiplying the height map onto the diffuse since it looks cleaner than the generated ambient occlusion. 
+
+<Post_Image src="/media/blog/mac10-breakdown/EXvMuZYMHo.png" alt="">Height map multiplied on the diffuse along side the exported normal map for the knurling</Post_Image>
+
+For the knurling I also baked reflections into the diffuse. Normally I will let the shaders handle the reflections and specular highlights, however baking reflections into the diffuse did help out making the knurling look more metallic. Especially in areas where the material is only lit with ambient lighting or there's not really good reflections in the surrounding area.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_hlmv_baked_spec_before_and_after.png" alt=""></Post_Image>
+
+I baked the reflections using Blender Cycles. I first isolated where the knurling appear on the mesh and setup a chrome material with the normal map that I just generated. In this scene I used a HDRI of a overcast sky so there's a nice gradient being reflected and the neutral colors makes it easier to tweak later on. Then under the bake tab I selected glossy as the bake type and have all of the contributions enabled. I hit the bake button and export the result as a image.
+
+<Post_Image src="/media/blog/mac10-breakdown/blender_baked_spec_settings.png" alt="">Material setup and bake settings</Post_Image>
+
+In Photoshop I imported that texture map, cleaned up the padding, desaturate it, then set the layer's blending mode to Vivid Light with a low opacity. I have this specular texture map under the knurling occlusion map so it could occludes some of the specular. 
+
+<Post_Image src="/media/blog/mac10-breakdown/baked_spec_before_and_after.gif" alt=""></Post_Image>
+
+That wraps up a large part of the diffuse and normal map for the Mac-10. This is the part where the other texture maps are made and they're pretty simple to create.
+
+There's many ways to make a specular mask. I opted to use the most simplest method which is just taking my diffuse texture, turn it grayscale, and tweak it with adjustment levels and painting over new details. It does the job well enough. If you paint in new details that's only for the specular mask it can look really nice when you can see specific details only if the model is lit in a certain way.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_spec_mask.gif" alt="" style="max-width: 35rem">GIF of the specular map layers</Post_Image>
+<Post_Image src="/media/blog/mac10-breakdown/pf2_win64_1798170303.png" alt="">The Mac-10 being lit inside of the game</Post_Image>
+
+Next I created the specular exponent map. Since my specular mask handles most of the specular details, I kept the specular exponent simple and change the size of the specular on specific areas on the weapon. I mostly tweaked the specular size on details like the edge wear or bare metal like the wire stock and screws.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_phong_exp.gif" alt="" style="max-width: 35rem"></Post_Image>
+
+Since I have specular exponent map and have the shader rim light enabled on the material. I thought I might as well create a rim light mask to mask out areas where the rim light was looking particularly bad. Creating the rim light mask was also done in the same way as the specular mask but with a lot more contrast.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_rimmask.gif" alt=""></Post_Image>
+
+In Pre-Fortress 2, since we have separate weapon models for first person and third person. I decided to use separate materials for each model, so if you view the Mac-10 in the world it has a much stronger rim light compared to first person which is a lot more subtle.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_rimlight_ingame.png" alt=""></Post_Image>
+
+I also created a custom lightwarp for the Mac-10. The standard weapon lightwarp that most weapons use didn't look that great on the Mac-10, especially in first person. It was causing a few lighting issues and making the material too dark. So I created a custom one. I mainly soften the lighting, brighten it up a little, and introduce a blue tint in the shadow.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_lightwarp.png" alt=""></Post_Image>
+
+That's it! 
+
+I hope you enjoyed reading and found this breakdown interesting. If you're curious about Pre-Fortress 2 and want to know more. [Check out the Steam page and wishlist Pre-Fortress 2!](https://store.steampowered.com/app/3555120/PreFortress_2/) Now here's a few extra screenshots of the Mac-10.
+
+<Post_Image src="/media/blog/mac10-breakdown/mac10_hlmv_01.png" alt=""></Post_Image>
+<Post_Image src="/media/blog/mac10-breakdown/mac10_screenshots.png" alt=""></Post_Image>
